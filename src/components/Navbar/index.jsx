@@ -1,8 +1,14 @@
 import {Link} from 'react-router-dom';
 import { FaSearch, FaChevronDown } from "react-icons/fa";
+import { useAuth } from "../../providers/AuthProvider";
 export default function Navbar(){
+    const { user, logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+  };
     return(
-    <div className='nav sticky top-0 z-[999] shadow'>
+    <div className='nav sticky top-0 z-[999] bg-white shadow'>
         <div className='flex items-center p-4 bg-stone-50'>
         <div>
             <img className='h-10 w-25' src="/public/channels4_profile.png" alt="Logo"></img>
@@ -14,10 +20,21 @@ export default function Navbar(){
             <Link to={`/contact`}>CONTACT</Link>
         </div>
         <div className='flex ml-auto'>
+            {user ? (
+            <>
+              <Link to="/profile">
+                {user.firstName} {user.lastName}
+              </Link>
+              <Link to={`/`} className="ml-4 av-link btn btn-linkn" onClick={handleLogout}>
+                Đăng xuất
+              </Link>
+            </>
+          ) : (
             <div>
                 <Link to={`/login`}>LOGIN/</Link>
                 <Link to={`/register`}>REGISTER</Link>
             </div>
+          )}
             <div className='mr-8'>
                 <Link className='ml-6' to={`/cart`}>CART</Link>
             </div>
